@@ -1,0 +1,134 @@
+.container {
+    position: relative;
+    width: 100%;
+    /* Default variables */
+    --logoloop-gap: 32px;
+    --logoloop-logoHeight: 28px;
+    --logoloop-fadeColor: transparent;
+    --logoloop-fadeColorAuto: #ffffff;
+}
+
+/* Dark mode support if parent has 'dark' class or data-theme */
+:global(body) .container {
+    --logoloop-fadeColorAuto: #0a0a0a;
+    /* Match global bg */
+}
+
+.horizontal {
+    overflow-x: hidden;
+    display: flex;
+}
+
+.vertical {
+    overflow: hidden;
+    height: 100%;
+    display: inline-block;
+}
+
+.track {
+    display: flex;
+    will-change: transform;
+    user-select: none;
+    position: relative;
+    z-index: 0;
+}
+
+.trackHorizontal {
+    flex-direction: row;
+    width: max-content;
+}
+
+.trackVertical {
+    flex-direction: column;
+    height: max-content;
+    width: 100%;
+}
+
+.logoList {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.logoListVertical {
+    flex-direction: column;
+}
+
+.logoItem {
+    flex: none;
+    /* font-size affects the icon wrapper if using ems, but we use px var */
+    /* Remove line-height: 1 to allow text stacking nicely */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Margins handled dynamically or via utility classes in original, here we map them */
+.logoItemHorizontal {
+    margin-right: var(--logoloop-gap);
+}
+
+.logoItemVertical {
+    margin-bottom: var(--logoloop-gap);
+}
+
+.link {
+    display: inline-flex;
+    flex-direction: column;
+    /* Stack logo and text */
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.2s ease;
+}
+
+.link:hover {
+    opacity: 0.8;
+}
+
+.logoLabel {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.fadeLeft {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    width: clamp(24px, 8%, 120px);
+    background: linear-gradient(to right, var(--logoloop-fadeColor, var(--bg-primary)), rgba(0, 0, 0, 0));
+}
+
+.fadeRight {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 10;
+    width: clamp(24px, 8%, 120px);
+    background: linear-gradient(to left, var(--logoloop-fadeColor, var(--bg-primary)), rgba(0, 0, 0, 0));
+}
+
+.iconWrapper {
+    display: inline-flex;
+    align-items: center;
+    height: var(--logoloop-logoHeight);
+    /* Ensure wrapper has height */
+}
+
+.iconWrapper svg {
+    width: auto;
+    height: 100%;
+    /* Fill the wrapper */
+}

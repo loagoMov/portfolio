@@ -1,0 +1,30 @@
+.footer {
+    background-color: var(--bg-secondary);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 4rem;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.socialIcon {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.socialIcon:hover {
+    color: var(--accent-primary);
+    transform: translateY(-3px);
+}
+
+.copy {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
