@@ -9,7 +9,7 @@ export const profile = {
 
     socials: {
         github: "https://github.com/LoagoMov",
-        linkedin: "https://linkedin.com/",
+        linkedin: "https://linkedin.com/in/loagomov",
         email: "mailto:loagomontsho@icloud.com",
         twitter: "https://twitter.com/"
     },
