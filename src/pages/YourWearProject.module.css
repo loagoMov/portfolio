@@ -76,18 +76,27 @@
     left: 0;
 }
 
+.buttonContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 4rem;
+}
+
 .linkButton {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     background: var(--accent-primary);
     color: white;
-    padding: 0.8rem 2rem;
+    padding: 0.8rem 2.5rem;
     border-radius: 9999px;
     text-decoration: none;
     font-weight: 600;
     transition: transform 0.2s, box-shadow 0.2s;
-    margin-top: 2rem;
+    min-width: 220px;
+    justify-content: center;
 }
 
 .linkButton:hover {

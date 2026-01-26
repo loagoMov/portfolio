@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import styles from './YourWearProject.module.css';
 import ywLogo from '../assets/New-YW-BG.png';
-import { FaGithub, FaReact } from 'react-icons/fa';
+import { FaGithub, FaReact, FaExternalLinkAlt } from 'react-icons/fa';
 import { SiFirebase, SiTailwindcss, SiJavascript, SiHtml5, SiCss3 } from 'react-icons/si';
 import LogoLoop from '../components/LogoLoop';
 
@@ -102,13 +102,16 @@ const YourWearProject = () => {
             </motion.div>
 
             <motion.div
-                style={{ textAlign: 'center', marginTop: '4rem' }}
+                className={styles.buttonContainer}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.8 }}
             >
                 <a href="https://github.com/bida24-067/YourWear" target="_blank" rel="noopener noreferrer" className={styles.linkButton}>
                     <FaGithub /> View Repository
+                </a>
+                <a href="https://bida24-067.github.io/YourWear" target="_blank" rel="noopener noreferrer" className={styles.linkButton}>
+                    <FaExternalLinkAlt /> Live Website
                 </a>
             </motion.div>
         </div>
